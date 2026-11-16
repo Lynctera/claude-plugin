@@ -52,7 +52,10 @@ All with `case_action` on the record, after you have shown the user what you wil
   qualification.
 - `set_stage`: the user's decision, never yours. The answer may name criteria the new stage expects that are not known
   yet. Tell the user; the move stands either way.
-- `add_note`: a note, call, meeting or email, in the user's words, with kind and, if it was not now, at.
+- `add_note`: a note, call, meeting or email, in the user's words or as you wrote it at their request and showed them,
+  with kind and, if it was not now, at. The timeline marks it as logged through their AI assistant.
+- `run_tool` (a Matter, for instance): runs a tool the record offers on its documents, such as a check. The lynctera-cases
+  skill covers it; run one only when the user asks.
 - `link_thread`: links an email thread so its emails show on the timeline and its attachments are filed into the case.
   Where the workspace has turned on thread notes, each later exchange on a linked thread also gets a short note on
   the timeline, by "Lynctera, from the linked email thread". Then do not log those emails again with `add_note`;

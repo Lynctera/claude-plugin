@@ -19,7 +19,7 @@ Call `whoami` if you have not in this conversation. Then match what happened:
 | A case is not found, or the answer lists several workspaces | The case is in another of their workspaces, or you need to pick one | Use the workspace that holds it, or ask which workspace they mean |
 | A family is not enabled, or a tool you expect is not there | The workspace has not turned that part of the connector on | Tell them; their Lynctera admin turns it on. Do not work around it |
 | The role is not permitted | Their role in that workspace can look but not act | Tell them; an admin of the workspace can change their role |
-| The action is offered only in Lynctera, with a link | That step is done in the Lynctera app, not over the connector (uploading documents, reading most outputs, some gate decisions) | Give them the link |
+| The action is offered only in Lynctera, with a link | That step is done in the Lynctera app, not over the connector (uploading a large document, reading most outputs, some gate decisions) | Give them the link |
 | An email is not ingested | Lynctera has not received that email; its mailbox may not be connected | Tell them; do not retry in a loop |
 | A run failed or is stuck | Something went wrong inside the case | Show the status and the failed step from `case_get`; a restart picks up at the first step with no output |
 
@@ -52,11 +52,9 @@ Do not offer it:
    it is clear: bug, request, confusion or praise.
 4. **Name the case** with caseId when it is about one, and quote what Lynctera's tool answered (its status and message).
    That is usually what the team needs most.
-5. **Ask separately before sharing any of this conversation** as recentChat. Include only the turns that show what
-   happened, and leave out client names, counterparties and the content of confidential documents unless the user asks
-   for them to be included.
-6. **Do not list the Lynctera tool calls you made.** Lynctera adds its own record of them.
-7. **Give the user the record link** it returns. They can follow what happens to it there.
+5. **Do not list the Lynctera tool calls you made, or copy in the conversation.** Lynctera adds its own record of the
+   calls.
+6. **Give the user the record link** it returns. They can follow what happens to it there.
 
 If `send_feedback_to_lynctera` is not available, tell the user to pass it to their Lynctera contact, and offer to write
 it up for them to send.
@@ -64,5 +62,5 @@ it up for them to send.
 ## Things to avoid
 
 - Do not promise a fix, a date or a feature. The team decides.
-- Do not send feedback the user has not agreed to, or chat they have not agreed to share.
+- Do not send feedback the user has not agreed to.
 - Do not blame the user, and do not guess at Lynctera's internals; say what you saw.

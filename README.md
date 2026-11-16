@@ -70,10 +70,11 @@ workspace at app.lynctera.com and returns case details, statuses, commitments an
   qualification. Only the changes you accept reach Lynctera: the fields, criteria and notes written to the record.
 - **Commitments:** Claude reads your other connectors itself, in your conversation. Only what you confirm reaches
   Lynctera: the commitment closed, a short quote or summary of the evidence, and where it came from.
-- **Feedback:** when you agree to send feedback, the words you send, and any part of the conversation you choose to
-  include, are saved as a feedback record in your own Lynctera workspace, where you can follow it.
-- **Memory:** when you agree, what Claude remembers about your work is sent for you to review in Lynctera; nothing is
-  kept until you confirm it.
+- **Feedback:** when you agree to send feedback, the words you send are saved as a feedback record in your own
+  Lynctera workspace, where you can follow it, with Lynctera's own record of your recent connector calls. No part of
+  the conversation is sent.
+- **Writing style:** when you tell Claude how you write and agree to send it, those points go to Lynctera for you to
+  review; nothing is kept until you confirm it.
 
 Lynctera's privacy notice is at https://lynctera.com/privacy.
 

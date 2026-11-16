@@ -30,6 +30,9 @@ turn it on.
      connected to Lynctera, or the message is very recent. Say so; do not retry in a loop.
    - If it asks which mailbox, list the mailboxes it returned and ask the user; never pick one yourself.
    - The body is plain text with blank lines between paragraphs. Do not add the quoted thread: Outlook adds it.
+   - The draft is a reply all by default: it goes to the sender and everyone on the email's To and Cc, without the
+     user. Set replyAll to false only when the user asks to reply to the sender alone. Tell the user who it is
+     addressed to (reply_mode in the answer), so they check the recipients before pressing Send.
 
 You can also write a reply yourself without `draft_reply` when the user asks you to; `save_draft_to_outlook` saves any
 text the user has approved.
@@ -62,9 +65,9 @@ Both work only for pages on the workspace's allowed sites. Make one set per emai
 Lynctera drafts from the user's style card, learned from their sent mail. If the user says a draft does not sound like
 them, or the voice came back generic:
 
-- Offer `send_memory_to_lynctera`: it sends what you remember about the user's work and how they write, for them to
-  review. Nothing is saved until they confirm each note at the link it returns. Work matters only: leave out personal
-  life, health, finances and anything sensitive.
+- Ask what is off (too formal, too long, a sign-off they never use) and offer `writing_style_suggest` with what they
+  tell you. Use only what they say in this conversation, show them the text first, and give them the link it returns:
+  nothing changes until they confirm each note there.
 - Their style itself is set up in Lynctera; give them the link the answer points to, if any.
 
 ## Things to avoid
