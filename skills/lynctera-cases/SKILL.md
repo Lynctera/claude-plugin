@@ -53,7 +53,10 @@ when the user asks for that document on that case.
 - Pass the **whole** text, never a summary or an excerpt: what you pass is what is checked and quoted.
 - Give its **role** on the case when the user has said what it is for. On a Matter the roles are the ones its checks
   read, such as **Brief**, **List to check** and **Bundle document**; a role the case does not read is refused with the
-  list. The next check on the case proposes the document in that role.
+  list. The next check on the case proposes the document in that role. On a case whose own steps collect documents of
+  a kind, such as **Contract Key Terms**, the roles are those kinds (**Contract Term List**, **Contract Document**), and
+  a document added without one is read by none of its steps, so always give one there; if the user has not said which,
+  ask.
 - The answer gives the document's id, its role and the SHA-256 of what Lynctera received. Lynctera then reads the text in
   the background: `case_get` lists the document with its status. A check refuses to start while a bundle document is
   still being read, so wait until it is read before running one.
@@ -108,7 +111,7 @@ how many held rows still need a ruling and the ruling's choices; once every held
 labelled "Finish the rulings".
 
 - **Read the rows.** `case_outputs` with the **outputId** the action names and **rows** "to_rule" (held rows with no
-  ruling yet), "held" (every held row) or "all", 10 a page (pass **nextOffset** back as **offset**). Each row gives its
+  ruling yet), "together" (those of them the user may confirm together), "held" (every held row) or "all", 10 a page (pass **nextOffset** back as **offset**). Each row gives its
   **key**, the **statement** as written in the list, how it was classed, any ruling already recorded, and each seat's
   answer: its verdict, its reasoning and the **quotations** it relies on, each with its **document** and **location**
   (clause, page) and whether Lynctera found the quote word for word in that document. The same readable rule as an
@@ -121,6 +124,12 @@ labelled "Finish the rulings".
   after the user has told you the ruling for that row. Never choose a ruling, never write or improve a basis, and never
   rule several rows on one general instruction such as "go with Seat A throughout": ask about each row. The ruling is
   recorded as the user, with its basis, in Lynctera's audit trail.
+- **Rows the user may confirm together.** Where `case_outputs` rows shows a **together** ruling (on a panel, "Confirm the
+  seats' shared verdict" for the rows on which both seats reach the same verdict), read those rows with **rows**
+  "together" and put them to the user as a group: each statement, the verdict both seats reached and their quotations.
+  If the user says to confirm them together, `case_action` `rule_item` with **items** (the keys of exactly the rows they
+  named), **choice** the together ruling and **note** their one basis. Only that ruling is taken on several rows; a row
+  the user leaves out, and every row where the seats disagree, is ruled one at a time as above.
 - A row can be ruled again until the rulings are finished; the latest ruling counts.
 - **Finish.** When every held row has a ruling, `case_get` offers `approve` on the gate. Tell the user that finishing
   writes the rulings into the table and lets the run go on to its report, and that a ruling cannot be changed after

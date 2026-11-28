@@ -19,7 +19,7 @@ Without them, plugins do not load in Claude.
 
 ## What it contains
 
-- **Five skills** that teach Claude how Lynctera works:
+- **Six skills** that teach Claude how Lynctera works:
   - `lynctera-cases`: choosing a kind of case, opening it, getting documents in, starting and following its run,
     deciding gates, and reading what it produced.
   - `lynctera-records`: keeping records such as opportunities and matters current: their stage and fields, qualifying
@@ -28,6 +28,8 @@ Without them, plugins do not load in Claude.
     filing an email thread into a case, and tracked links in a follow-up.
   - `lynctera-commitments`: checking what you owe and are owed against your Teams chats, calendar and meeting notes
     (Wispr Flow, Granola, Plaud and the like), and closing the ones that were kept, only when you confirm each.
+  - `lynctera-daily-pass`: a daily pass through your Inbox: what Lynctera would clear, who is waiting on you, what
+    to check, and the commitments you owe and are owed, one step at a time, with every decision yours.
   - `lynctera-help`: working out why something did not work, and when and how to offer to send feedback to the
     Lynctera team.
 
