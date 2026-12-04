@@ -48,8 +48,8 @@ when the user asks for that document on that case.
   its bytes in base64 as **contentBase64** (for .pdf, .docx, .xlsx, .eml and the rest, up to 10 MB).
 - **Keep the original.** A document is filed as it is. Never pass text taken out of a PDF, Word, spreadsheet or other
   file, including what a OneDrive or SharePoint connector gives back as a file's text: it is not the document, its pages
-  and layout are lost, and a check could not quote it by page. If you do not hold the file itself, or it is over 10 MB,
-  say so and give the user the case's upload link, or ask them to attach the file here.
+  and layout are lost, and a check could not quote it by page. If you do not hold the file itself, or it is too large to
+  pass whole (a PDF of more than a few hundred KB is, in practice), use `case_upload_link` below instead.
 - Pass the **whole** text, never a summary or an excerpt: what you pass is what is checked and quoted.
 - Give its **role** on the case when the user has said what it is for. On a Matter the roles are the ones its checks
   read, such as **Brief**, **List to check** and **Bundle document**; a role the case does not read is refused with the
@@ -61,6 +61,15 @@ when the user asks for that document on that case.
   the background: `case_get` lists the document with its status. A check refuses to start while a bundle document is
   still being read, so wait until it is read before running one.
 - Adding the same bytes twice files them once.
+
+When the **user** holds the files, on a phone or a computer, or a file is too large to pass, use `case_upload_link`:
+
+- It returns a link for this user and this case. Give it to the user exactly as returned: they tap it, pick the files,
+  and each is filed on the case. It works for 30 minutes and can only add documents; nothing on the case can be read
+  through it.
+- Give the **role** when every file plays the same one (for example two rulings that are both **Bundle documents**);
+  leave it out when they play different roles, and the page asks.
+- When the user says they have uploaded, `case_get` lists the documents and whether Lynctera has finished reading them.
 
 Fixing the documents already on a case, so every decision in a check can be made here:
 
@@ -166,7 +175,7 @@ The tools above, in the order a check on a Matter uses them. Do each step only w
 1. **Find or open the Matter.** `cases_list` to find it; `case_create` with the Matter kind to open one. A Matter is a
    record, so opening it starts nothing.
 2. **Put the documents in, each in its role:** the **Brief**, the **List to check** and each **Bundle document**, with
-   `case_add_document` or by upload at the case's link.
+   `case_add_document`, or with `case_upload_link` for files the user holds.
 3. **Wait until they are read.** `case_get` lists each document with its status. A check does not start while a bundle
    document is still being read.
 4. **Run the check** with `case_action` `run_tool`. If the answer says something is missing, show the user how each
