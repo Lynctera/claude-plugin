@@ -66,8 +66,10 @@ Lynctera drafts from the user's style card, learned from their sent mail. If the
 them, or the voice came back generic:
 
 - Ask what is off (too formal, too long, a sign-off they never use) and offer `writing_style_suggest` with what they
-  tell you. Use only what they say in this conversation, show them the text first, and give them the link it returns:
-  nothing changes until they confirm each note there.
+  tell you. Write it as the user describing themselves, one point per line, each starting with `[writing-style]` or
+  `[preferences]`. Use only what they say or approve in this conversation, never what you remember of earlier
+  conversations. Show them the text first, send it only once they agree, and give them the link it returns: nothing
+  changes until they confirm each note there.
 - Their style itself is set up in Lynctera; give them the link the answer points to, if any.
 
 ## Things to avoid
