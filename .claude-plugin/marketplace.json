@@ -6,7 +6,7 @@
     {
       "name": "lynctera",
       "source": "./",
-      "description": "Work with Lynctera cases, email and commitments from Claude."
+      "description": "Work with Lynctera cases, records, email, commitments, your daily inbox pass and chats from Claude."
     }
   ]
 }

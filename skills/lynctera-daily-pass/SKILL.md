@@ -15,6 +15,19 @@ step, how long it has waited and a link to it in Lynctera. Never the subject or 
 Lynctera. To read a thread, use the user's own mail connector (for example Microsoft 365), searching by the sender and
 the date.
 
+## Before anything else
+
+- Call `whoami` once per conversation and say which workspace you acted in. Its families say which parts of the
+  connector that workspace has turned on: the pass itself is the Inbox family; closing a commitment is the Commitments
+  family; drafting and saving a reply are Core.
+- If `mail_pass` is missing or refuses, the pass is not turned on for this workspace. Say so and follow the
+  lynctera-help skill. Do not run a pass of your own over the user's mail connector instead: what Lynctera would clear,
+  who is waiting and what is owed come from Lynctera's own records, and a guess at them is not the same thing.
+- If the pass runs but a tool one step needs is missing, do that step without it: list the commitments in steps 4 and
+  5 and send the user to their links in Lynctera to close one, and say a draft cannot be saved from here. Tell the user
+  once which part is not turned on; do not repeat it at every step.
+- If a Lynctera answer carries notices, tell the user each one once, in its own words, before anything else.
+
 ## Start
 
 Call `mail_pass`. Give the user the counts first, in one or two lines: how many threads could be cleared, how many

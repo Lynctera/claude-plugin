@@ -14,6 +14,15 @@ confirms.
 **An open commitment means only that its email thread shows no evidence it was met.** Never say anyone failed to do
 it.
 
+## Before anything else
+
+- Call `whoami` once per conversation and say which workspace you acted in. The commitment tools are the Commitments
+  family; whoami's families say whether this workspace has it on.
+- If `commitments_list` is missing or refuses, commitments are not turned on for this workspace. Say so and follow the
+  lynctera-help skill. Do not build a list of the user's promises from their mail or notes instead and present it as
+  Lynctera's: the ledger is what Lynctera found and keeps.
+- If a Lynctera answer carries notices, tell the user each one once, in its own words, before anything else.
+
 ## A sweep, step by step
 
 ### 1. Narrow it first
