@@ -52,13 +52,10 @@ itself, so the user need not log those emails by hand. Use `cases_list` to find 
 
 ## Tracked links in a follow-up
 
-When the user sends someone links to the firm's own pages:
-
-- `short_link_create` makes a short link whose clicks are counted against the link, never a person.
-- `personal_link_create` makes links for one named recipient, so the user can see which pages that person opens; the
-  recipient is recorded as a contact. Confirm the recipient with the user first.
-
-Both work only for pages on the workspace's allowed sites. Make one set per email and reuse it.
+When the user sends someone links to the firm's own pages, `short_link_create` makes a short link whose clicks are
+counted against the link, never a person. It works only for pages on the workspace's allowed sites. Make one per page
+per email and reuse it. The connector does not make links that track a named person; Lynctera's Personal Outreach
+page does, in the app.
 
 ## When drafts do not sound like the user
 

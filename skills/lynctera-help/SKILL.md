@@ -20,7 +20,7 @@ Call `whoami` if you have not in this conversation. Then match what happened:
 | A tool you expect is not there at all | None of the user's workspaces has turned that part of the connector on | Tell them which part (see below); a Lynctera administrator turns it on. Do not work around it |
 | A tool refuses with family_not_enabled, and the user has more than one workspace | It is on in another of their workspaces but not this one | Call `whoami` with each of their other workspaces: its families say which has it on. Offer to do it there, if that is the right workspace for the work; otherwise as below |
 | A tool refuses with family_not_enabled, and no workspace of theirs has it | This workspace has not turned that part on | Tell them; a Lynctera administrator for the workspace turns it on in Lynctera under Integrations › AI assistants. Do not work around it, for example by doing the same job over another connector |
-| Short links or personal links are not there, and the administrator cannot turn them on | They need the workspace to have Website visitors (link tracking), which the administrator's page does not offer otherwise | Tell them it is for their Lynctera contact, not their administrator |
+| Short links are not there, and the administrator cannot turn them on | They need the workspace to have Website visitors (link tracking), which the administrator's page does not offer otherwise | Tell them it is for their Lynctera contact, not their administrator |
 | The role is not permitted | Their role in that workspace can look but not act | Tell them; an admin of the workspace can change their role |
 | The action is offered only in Lynctera, with a link | That step is done in the Lynctera app, not over the connector (uploading a large document, reading most outputs, some gate decisions) | Give them the link |
 | An email is not ingested | Lynctera has not received that email; its mailbox may not be connected | Tell them; do not retry in a loop |
@@ -28,7 +28,7 @@ Call `whoami` if you have not in this conversation. Then match what happened:
 
 The parts of the connector a workspace turns on, and what each covers: Core (who you are, drafting and saving replies,
 writing style, feedback), Cases (cases, records, documents, gates and outputs), Commitments (the commitments ledger),
-Inbox (the daily mail pass), Precedent library, Short links, Personal links, and Chats.
+Inbox (the daily mail pass), Precedent library, Short links, and Chats.
 
 If the cause is one of these and the user can fix it, help them fix it. That is not feedback.
 
