@@ -83,7 +83,7 @@ Each criterion is in one of three states:
 Write a criterion with `set_fields`, naming only the criteria that change; the others are kept:
 
 ```json
-{"champion": {"status": "identified", "person": "name@client.example", "note": "Asked for the board pack in the 14 May call"},
+{"champion": {"status": "identified", "person": "<the champion's email address>", "note": "Asked for the board pack in the 14 May call"},
  "metrics": "confirmed"}
 ```
 
