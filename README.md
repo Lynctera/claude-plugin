@@ -8,9 +8,8 @@ to the right page in Lynctera for the steps that happen there.
 
 ## What it needs
 
-**The Lynctera connector**, at `https://app.lynctera.com/api/mcp-b2c`, added to your Claude account first. The
-plugin does not add it for you: Lynctera's sign-in needs the client ID Lynctera gives you. You sign in with your
-Lynctera account, and the connector acts only as you, in the workspaces you already belong to, and only within the
+**The Lynctera connector**, from Claude's connector directory (search for **Lynctera**), added to your Claude account
+first. The plugin does not add it for you. You sign in with your Lynctera account, and the connector acts only as you, in the workspaces you already belong to, and only within the
 tool families your workspace's administrator has turned on (in Lynctera, under Integrations › AI assistants). A skill
 whose tools your workspace has not turned on tells you so rather than doing the job another way.
 
@@ -27,7 +26,7 @@ Without them, plugins do not load in Claude.
   - `lynctera-records`: keeping records such as opportunities and matters current: their stage and fields, qualifying
     a deal criterion by criterion with evidence from your mail and meeting notes, and reviewing your pipeline.
   - `lynctera-email`: drafting a reply in your own voice and saving it to your Outlook Drafts (never sending it),
-    filing an email thread into a case, and tracked links in a follow-up.
+    filing an email thread into a case, and short links in a follow-up.
   - `lynctera-commitments`: checking what you owe and are owed against your Teams chats, calendar and meeting notes
     (Wispr Flow, Granola, Plaud and the like), and closing the ones that were kept, only when you confirm each.
   - `lynctera-daily-pass`: a daily pass through your Inbox: what Lynctera would clear, who is waiting on you, what
@@ -41,12 +40,9 @@ Without them, plugins do not load in Claude.
 
 You need a Lynctera account.
 
-1. **Add the Lynctera connector first.** In Lynctera, open **Settings › Connected apps**: it shows the connector's
-   address and client ID. In Claude, add a custom connector with that address: connectors are under **Plugins**, or
-   **Customize** if your account has not moved to the new page yet. Under **OAuth client**, choose **Use your own OAuth
-   client** (on older screens, open **Advanced settings**) and paste the client ID. Sign in when Claude asks. On a
-   Claude Team or Enterprise plan, a Claude owner adds the connector once in Organization settings, and each person
-   then connects.
+1. **Add the Lynctera connector first**, from Claude's connector directory: search for **Lynctera** and connect it.
+   Sign in with your Lynctera account when Claude asks. On a Claude Team or Enterprise plan, a Claude owner adds the
+   connector once in Organization settings, and each person then connects.
 2. **Add the plugin** from the Claude directory, or from **Plugins › Add › Add marketplace** (**Customize › Plugins** on
    older screens) with `Lynctera/claude-plugin`.
    In Claude Code: `/plugin install lynctera --marketplace Lynctera/claude-plugin`.
@@ -69,7 +65,7 @@ draft, and before it sends feedback. Lynctera never sends an email: you press Se
 ## Data
 
 The skills themselves send nothing anywhere and store nothing. The connector sends Claude's requests to your Lynctera
-workspace at app.lynctera.com and returns case details, statuses, commitments and links:
+workspace and returns case details, statuses, commitments and links:
 
 - **Cases:** Claude sees a document's name and type, never its contents, and an output's text only where your firm
   allows it; otherwise it gets a link. When you ask, Claude adds a document you hold to a case as the file itself (up
@@ -90,13 +86,18 @@ workspace at app.lynctera.com and returns case details, statuses, commitments an
   list, which you set, are ever exported.
 - **Precedent library:** Claude sends your question or search terms; Lynctera answers with its own assistant and links
   to the documents it drew on, never a passage of a document.
-- **Links:** a short link counts clicks per link, never per person. A personal link is made for one named recipient,
-  whom Lynctera records as a contact so you can see which pages they open.
+- **Links:** a short link counts clicks per link, never per person. Nothing here tracks a named person.
 - **Feedback:** when you agree to send feedback, the words you send are saved as a feedback record in your own
   Lynctera workspace, where you can follow it, with Lynctera's own record of your recent connector calls. No part of
   the conversation is sent.
 - **Writing style:** when you tell Claude how you write and agree to send it, those points go to Lynctera for you to
   review; nothing is kept until you confirm it.
+
+**The people in your mail and chats.** Your firm is the controller of the personal data in its mail and in the chats
+its users add, and Lynctera is its processor, under a data processing agreement (UK GDPR Article 28) that makes the
+firm responsible for telling those people, through its own privacy notice. Lynctera never contacts them, and returns
+none of their words to Claude: only senders, labels, counts and dates. Claude sends their messages to Lynctera only
+when you ask it to answer an email or add a chat.
 
 Lynctera's privacy notice is at https://lynctera.com/privacy.
 

@@ -1,6 +1,6 @@
 ---
 name: lynctera-email
-description: How to use Lynctera for the user's email through the Lynctera connector - drafting a reply in the user's own voice and saving it to their Outlook Drafts, filing an email thread into a case, and tracked links in a follow-up. Use when the user wants to reply to or follow up an email, wants an email filed against a case or matter, or says a draft does not sound like them.
+description: How to use Lynctera for the user's email through the Lynctera connector - drafting a reply in the user's own voice and saving it to their Outlook Drafts, filing an email thread into a case, and short links in a follow-up. Use when the user wants to reply to or follow up an email, wants an email filed against a case or matter, or says a draft does not sound like them.
 ---
 
 # Email with Lynctera
@@ -50,12 +50,11 @@ message id. The thread's emails then show on the case's timeline, and its attach
 documents. Where the workspace has turned on thread notes, Lynctera also notes each later exchange on the timeline
 itself, so the user need not log those emails by hand. Use `cases_list` to find the case first. The lynctera-cases skill covers cases in full.
 
-## Tracked links in a follow-up
+## Short links in a follow-up
 
 When the user sends someone links to the firm's own pages, `short_link_create` makes a short link whose clicks are
 counted against the link, never a person. It works only for pages on the workspace's allowed sites. Make one per page
-per email and reuse it. The connector does not make links that track a named person; Lynctera's Personal Outreach
-page does, in the app.
+per email and reuse it.
 
 ## When drafts do not sound like the user
 
