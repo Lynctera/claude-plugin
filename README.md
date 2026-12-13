@@ -30,7 +30,8 @@ Without them, plugins do not load in Claude.
   - `lynctera-commitments`: checking what you owe and are owed against your Teams chats, calendar and meeting notes
     (Wispr Flow, Granola, Plaud and the like), and closing the ones that were kept, only when you confirm each.
   - `lynctera-daily-pass`: a daily pass through your Inbox: what Lynctera would clear, who is waiting on you, what
-    to check, and the commitments you owe and are owed, one step at a time, with every decision yours.
+    to check, and the commitments you owe and are owed, one step at a time, with every decision yours. Where your
+    workspace has turned it on, Claude archives the automated mail and unsolicited pitches you agree to clear.
   - `lynctera-chats`: adding WhatsApp chats you chose, exported by the Lynctera WhatsApp helper on your own computer,
     to Lynctera, unchanged, so they sit beside your email.
   - `lynctera-help`: working out why something did not work, and when and how to offer to send feedback to the
@@ -60,7 +61,7 @@ Then ask Claude about your work, for example:
 - "Send this to the Lynctera team as feedback."
 
 Claude asks before it opens, starts, stops or approves anything, before it changes a record, before it saves a
-draft, and before it sends feedback. Lynctera never sends an email: you press Send in Outlook.
+draft, before it archives or restores mail, and before it sends feedback. Lynctera never sends an email: you press Send in Outlook.
 
 ## Data
 
@@ -79,7 +80,10 @@ workspace and returns case details, statuses, commitments and links:
   Lynctera: the commitment closed, a short quote or summary of the evidence, and where it came from.
 - **Daily inbox pass:** Lynctera returns each thread's sender address, its own label and why the thread is in its step,
   never an email's subject or text. To read a thread, Claude uses your own mail connector, in your conversation.
-  Nothing is archived from here: you clear mail in Outlook.
+  Where your workspace has turned clearing on and the mailbox is a Microsoft 365 one, Claude can move two groups of
+  threads to your mailbox's Archive folder once you agree: automated mail and unsolicited pitches. Lynctera chooses
+  the threads, nothing is deleted, and Claude can put them back for 24 hours. You clear every other group yourself,
+  on Lynctera's Daily pass page or in Outlook.
 - **Chats:** when you ask Claude to add chats, the messages in the chats you chose (other people's as well as yours)
   are sent to your Lynctera workspace exactly as exported. Lynctera keeps them visible only to you and to colleagues
   who add the same chat themselves, and sends back counts and dates, never the messages. Only chats on the helper's
