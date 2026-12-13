@@ -1,7 +1,7 @@
 {
   "name": "lynctera",
   "displayName": "Lynctera",
-  "version": "1.0.15",
+  "version": "1.0.16",
   "description": "Work with Lynctera from Claude: open and follow cases, decide their gates and keep records current; draft email replies in your own voice to your Outlook Drafts; check and close commitments; walk your daily inbox pass; add WhatsApp chats; and send feedback to the Lynctera team.",
   "author": { "name": "Lynctera", "url": "https://lynctera.com" },
   "homepage": "https://lynctera.com",

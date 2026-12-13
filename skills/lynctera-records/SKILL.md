@@ -80,12 +80,12 @@ Each criterion is in one of three states:
 
 **Never mark a criterion confirmed on inference.** If the buyer did not say or show it, it is identified at most.
 
-Write a criterion with `set_fields`, naming only the criteria that change; the others are kept:
+Write a criterion with `set_fields`, naming only the criteria that change; the others are kept. Each criterion is a
+field named after it, and its value takes one of two shapes:
 
-```json
-{"champion": {"status": "identified", "person": "<the champion's email address>", "note": "Asked for the board pack in the 14 May call"},
- "metrics": "confirmed"}
-```
+- the state alone, as text: metrics set to "confirmed";
+- an object with **status**, and **person** and **note** where they apply: champion set to status "identified",
+  person the champion's email address, note "Asked for the board pack in the 14 May call".
 
 - The note says what is known and where it came from (the meeting and its date, or the email and who sent it), in at
   most 300 characters.
