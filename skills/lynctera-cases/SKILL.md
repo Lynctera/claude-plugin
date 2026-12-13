@@ -127,6 +127,10 @@ labelled "Finish the rulings".
   answer: its verdict, its reasoning and the **quotations** it relies on, each with its **document** and **location**
   (clause, page) and whether Lynctera found the quote word for word in that document. The same readable rule as an
   output's text applies: when the rows stay in Lynctera, give the link.
+- **Into a spreadsheet.** When the user wants the rows in a sheet (in Excel, or to paste into one), pass **format**
+  "table": the same rows come back as **table**, column names and one line of text cells per row (each seat's answer
+  in its own columns, a quotation as its words then its document and place), 25 a page. Write the columns and rows
+  as they are; do not reword cells. Rulings are still recorded one call at a time, as below.
 - **Put each row to the user.** Show the statement, both seats' answers side by side, and their quotations exactly as
   given, with document and location. Say where the seats differ. Do not say which seat is right, and do not summarise
   the quotations into your own words.

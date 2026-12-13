@@ -36,6 +36,10 @@ Call `commitments_list` with a scope, not the whole ledger. Use what the user as
 Work through **10 to 15 at a time**, quietest first, which is the order the list comes in. If complete is false,
 Lynctera has not read every thread yet; say so.
 
+When the user wants the list in a spreadsheet (in Excel, or to paste into one), pass **format** "table": the same
+commitments come back as **table**, column names and one row of text cells each, dates as yyyy-MM-dd. Write it as it
+is. An open commitment in the sheet still means only that its thread shows no evidence it was met.
+
 ### 2. Look for evidence in the connectors the user has
 
 For each commitment, search from the date it was promised onwards, using the counterparty, the people and the words of
